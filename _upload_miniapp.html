@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港小区综合服务商城 · 微信小程序｜孙思博</title>
+<style>
+    :root {
+        --ink: #1c2330;
+        --sub: #5b6577;
+        --line: #e3e8f0;
+        --brand: #1f4e79;
+        --bg: #f6f8fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.7;
+        font-size: 15px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 72px; }
+    header { border-bottom: 2px solid var(--brand); padding-bottom: 20px; margin-bottom: 32px; }
+    h1 { font-size: 27px; letter-spacing: 0.5px; }
+    .sub { color: var(--sub); margin-top: 8px; font-size: 15px; }
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin-top: 18px;
+        font-size: 13.5px;
+        color: var(--sub);
+    }
+    .meta span b { color: var(--ink); font-weight: 600; }
+    .note {
+        margin-top: 18px;
+        padding: 12px 14px;
+        background: #fff;
+        border-left: 3px solid #d9a441;
+        font-size: 13px;
+        color: #6b5a30;
+    }
+    h2 {
+        font-size: 17px;
+        color: var(--brand);
+        margin: 36px 0 12px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+    }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px 18px;
+    }
+    .card h3 { font-size: 14.5px; margin-bottom: 6px; }
+    .card .tag {
+        display: inline-block;
+        font-size: 11.5px;
+        color: var(--brand);
+        background: #eef3f9;
+        border-radius: 3px;
+        padding: 1px 6px;
+        margin-bottom: 8px;
+    }
+    .card p { font-size: 13.5px; color: var(--sub); }
+    ul { padding-left: 20px; }
+    li { margin: 5px 0; font-size: 14px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    code {
+        background: #eef1f5;
+        border-radius: 3px;
+        padding: 1px 5px;
+        font-size: 12.5px;
+        font-family: Consolas, "Courier New", monospace;
+    }
+    .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0 0;
+        font-size: 13.5px;
+        color: var(--sub);
+    }
+    .flow i {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 4px 10px;
+        font-style: normal;
+    }
+    .flow .arrow { color: #9aa6b8; }
+    footer {
+        margin-top: 44px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--sub);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+    <h1>香港小区综合服务商城 · 微信小程序</h1>
+    <div class="sub">账户体系 / 房屋租售 / 信息发布 三个核心模块的前端与云开发实现</h1>
+    <div class="meta">
+        <span>周期 <b>2025.11 – 2026.02</b></span>
+        <span>角色 <b>前端开发（模块负责人）</b></span>
+        <span>技术 <b>原生微信小程序 + 云开发</b></span>
+        <span>状态 <b>已提交微信审核</b></span>
+    </div>
+    <div class="note">本项目为在职交付，小程序需以企业主体提审，无公开体验码。本页不含真实界面截图，模块与实际交互以文字与流程说明为准；如需代码片段或录屏可在面试时提供。</div>
+</header>
+
+<h2>项目背景</h2>
+<p>面向香港中大型小区的综合服务平台，把二手交易、房屋租售、物业信息发布集中到一个小程序内。业务方是物业与运营团队，需求由业务方直接提，开发与提审由本人独立完成三个核心模块。</p>
+
+<h2>负责的模块</h2>
+<div class="cards">
+    <div class="card">
+        <div class="tag">模块一</div>
+        <h3>账户体系</h3>
+        <p>手机号授权登录、身份与小区绑定、个人中心信息维护。云数据库按用户维度设计集合与索引，权限校验放在云函数侧，前端只做展示与提交。</p>
+    </div>
+    <div class="card">
+        <div class="tag">模块二</div>
+        <h3>房屋租售</h3>
+        <p>出租 / 出售双分类列表，区域与价格筛选、分页加载、详情页图集与联系方式。列表首屏只拉第一页，筛选条件变化时重新计算偏移并清空旧列表。</p>
+    </div>
+    <div class="card">
+        <div class="tag">模块三</div>
+        <h3>信息发布</h3>
+        <p>图文发布表单：图片多选上传、必填校验、草稿暂存、提交后进入待审核状态。发布成功后回写本地缓存，避免重复提交与重复拉取。</p>
+    </div>
+</div>
+
+<h2>关键实现</h2>
+<div class="grid2">
+    <div>
+        <ul>
+            <li><b>本地缓存减少重复请求</b>：高频只读接口（小区信息、我的资料）用 <code>wx.setStorageSync</code> 落地缓存，进入页面先读缓存再异步刷新。</li>
+            <li><b>分页控制首屏请求量</b>：列表按固定页长拉取，滚动到底部再加载下一页，首屏只发一次请求。</li>
+            <li><b>图片懒加载 + 压缩</b>：列表图用懒加载，上传前在客户端压缩再传云存储，降低流量与加载等待。</li>
+            <li><b>表单校验前置</b>：发布表单在提交前逐项校验，错误就地提示，避免提交后由服务端打回。</li>
+        </ul>
+    </div>
+    <div>
+        <ul>
+            <li><b>云开发三件套</b>：云函数处理写入与权限判断，云数据库存业务数据，云存储放图片；前端不直连敏感集合。</li>
+            <li><b>状态流转</b>：发布 → 待审核 → 已上架 / 已驳回，驳回带原因回显到发布页供修改。</li>
+            <li><b>真机联调</b>：覆盖主流 iOS / Android 机型，处理安全区、长列表滚动性能、图片预览返回态。</li>
+            <li><b>提审问题修复</b>：按审核反馈调整授权时机与隐私协议弹窗顺序，重新提交过审。</li>
+        </ul>
+    </div>
+</div>
+
+<h2>发布流程</h2>
+<div class="flow">
+    <i>填写表单</i><span class="arrow">→</span>
+    <i>前端校验</i><span class="arrow">→</span>
+    <i>图片压缩上传</i><span class="arrow">→</span>
+    <i>云函数写入</i><span class="arrow">→</span>
+    <i>待审核</i><span class="arrow">→</span>
+    <i>上架 / 驳回</i>
+</div>
+
+<h2>技术栈</h2>
+<ul>
+    <li>原生微信小程序（WXML / WXSS / JS），未使用跨端框架</li>
+    <li>微信云开发：云函数、云数据库、云存储</li>
+    <li>wx API：授权登录、图片选择与压缩、本地缓存、下拉刷新、上拉加载</li>
+    <li>原生小程序页面栈与生命周期管理，避免重复请求与返回态错乱</li>
+</ul>
+
+<h2>可验证的部分</h2>
+<ul>
+    <li>模块结构、数据集合设计与状态流转可当面讲解，并给出对应代码片段</li>
+    <li>提审记录与审核反馈的处理过程可复述（授权时机、隐私弹窗顺序）</li>
+    <li>同期的企业三语官网仍在线可访问，可作为同段时间的交付佐证</li>
+</ul>
+
+<footer>
+    <span>孙思博 · 前端开发工程师 · 深圳</span>
+    <span>另一个作品：<a href="../">交易审核台后台（在线可体验）</a></span>
+</footer>
+
+</div>
+</body>
+</html>
